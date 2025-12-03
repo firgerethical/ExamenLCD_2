@@ -4,8 +4,12 @@ import polars as pl
 
 df = pd.read_csv('dataset_examen.csv')
 #Edad
-
+print('valores nulos antes de la limpieza\n')
 print(df.isnull().sum())
+print('\n')
+
+df.loc[(df['Age'] < 18) | (df['Age']>70)] = np.nan
+
 media = df['Age'].mean()
 mediana = df['Age'].median()
 moda = df['Age'].mode()[0]
@@ -51,7 +55,9 @@ print(f'Media de años de experiencia: {mediaY}')
 print(f'Mediana de años de experiencia: {medianaY}')
 print(f'Moda de años de experiencia: {modaY}\n')
 
+print('valores no utiliazbles para el analisis de los datos\n')
 print(df.isnull().sum())
+print('\n')
 
 df.fillna(method='ffill', inplace=True)
 
@@ -101,3 +107,4 @@ print(df.isnull().sum())
 
 
 df_Polar = pl.read_csv('dataset_examen.csv')
+print(df_Polar)
